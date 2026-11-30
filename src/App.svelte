@@ -21,9 +21,12 @@
     'projects',
     'skills',
     'education',
-    'certificates',
+    ...(certificates.length ? ['certificates'] : []),
     'contact'
   ];
+
+  const featuredProjects = projects.filter((project) => project.featured);
+  const archivedProjects = projects.filter((project) => !project.featured);
 
   let active = $state('about');
   let glow = $state({ x: 300, y: 200 });
@@ -50,10 +53,23 @@
 <div
   class="glow"
   aria-hidden="true"
-  style="background: radial-gradient(520px circle at {glow.x}px {glow.y}px, rgba(255,122,69,0.10), transparent 70%)"
+  style="background: radial-gradient(540px circle at {glow.x}px {glow.y}px, rgba(167,139,250,0.075), transparent 72%)"
 ></div>
 
 <a class="skip" href="#about">{t(ui.skip)}</a>
+
+<div class="mobile-bar">
+  <a class="mobile-name" href="#about">SK<span>.</span></a>
+  <nav aria-label="Mobile navigation">
+    {#each ids as id}
+      <a href="#{id}" class:active={active === id}>{t(ui.nav[id])}</a>
+    {/each}
+  </nav>
+  <div class="lang mobile-lang" role="group" aria-label="Language">
+    <button class:on={lang.current === 'en'} onclick={() => setLang('en')}>EN</button>
+    <button class:on={lang.current === 'th'} onclick={() => setLang('th')}>TH</button>
+  </div>
+</div>
 
 <div class="layout">
   <header class="side">
@@ -62,6 +78,8 @@
       <h1>{t(profile.name)}</h1>
       <p class="role">{t(profile.role)}</p>
       <p class="tagline">{t(profile.tagline)}</p>
+      <p class="availability"><span></span>{t(profile.availability)}</p>
+      <a class="side-cv" href={profile.cv} download>{t(ui.downloadCv)} ↓</a>
 
       <nav aria-label="Main">
         <ul>
@@ -90,8 +108,10 @@
   </header>
 
   <main>
-    <section id="about">
+    <section id="about" class="intro">
       <h2 class="label">{t(ui.nav.about)}</h2>
+      <p class="section-eyebrow" use:reveal>{t(about.eyebrow)}</p>
+      <h3 class="hero" use:reveal={40}>{t(about.headline)}</h3>
       <div class="prose">
         {#each about[lang.current] as p, i}
           <p use:reveal={i * 80}>{p}</p>
@@ -139,23 +159,45 @@
 
     <section id="projects">
       <h2 class="label">{t(ui.nav.projects)}</h2>
-      <ul class="projects">
-        {#each projects as p, i}
-          <li class="project" use:reveal={(i % 2) * 80}>
+      <p class="section-kicker">{t(ui.featured)}</p>
+      <ol class="featured-projects">
+        {#each featuredProjects as p}
+          <li class:first={p === featuredProjects[0]} class="project" use:reveal>
             <div class="shot">
-              <img src={p.thumb} alt="" loading="lazy" decoding="async" />
+              <img src={p.thumb} alt="{p.name} project preview" loading="lazy" decoding="async" />
             </div>
-            <h3>{p.name}</h3>
-            <p class="meta">{t(p.type)}</p>
-            <p class="stack">{p.stack}</p>
+            <div class="project-copy">
+              <h3>{p.name}</h3>
+              <p class="meta">{t(p.type)}</p>
+              <p class="project-summary">{t(p.summary)}</p>
+              <p class="stack">{p.stack}</p>
+              <p class="plinks">
+                {#each p.links as l}
+                  <a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
+                {/each}
+              </p>
+            </div>
+          </li>
+        {/each}
+      </ol>
+
+      <p class="section-kicker archive-title">{t(ui.archive)}</p>
+      <ol class="project-archive">
+        {#each archivedProjects as p}
+          <li use:reveal>
+            <div>
+              <h3>{p.name}</h3>
+              <p>{t(p.type)}</p>
+            </div>
+            <p class="archive-stack">{p.stack}</p>
             <p class="plinks">
               {#each p.links as l}
-                <a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
+                <a href={l.href} target="_blank" rel="noreferrer" aria-label="{p.name} — {l.label}">{l.label} ↗</a>
               {/each}
             </p>
           </li>
         {/each}
-      </ul>
+      </ol>
     </section>
 
     <section id="skills">
@@ -185,9 +227,9 @@
       </ol>
     </section>
 
-    <section id="certificates">
-      <h2 class="label">{t(ui.nav.certificates)}</h2>
-      {#if certificates.length}
+    {#if certificates.length}
+      <section id="certificates">
+        <h2 class="label">{t(ui.nav.certificates)}</h2>
         <ol class="rows">
           {#each certificates as c}
             <li class="row" use:reveal>
@@ -204,17 +246,23 @@
             </li>
           {/each}
         </ol>
-      {:else}
-        <p class="summary">{t(ui.noCerts)}</p>
-      {/if}
-    </section>
+      </section>
+    {/if}
 
     <section id="contact">
       <h2 class="label">{t(ui.nav.contact)}</h2>
+      <p class="contact-status"><span></span>{t(profile.availability)}</p>
       <p class="contact-lead" use:reveal>{t(ui.contactLead)}</p>
-      <a class="big" href={profile.phone.href} use:reveal={80}>{profile.phone.display}</a>
+      <div class="contact-actions" use:reveal={80}>
+        <a class="primary-action" href={profile.phone.href}>{t(ui.call)} · {profile.phone.display}</a>
+        <a class="secondary-action" href={profile.cv} download>{t(ui.downloadCv)} ↓</a>
+      </div>
+      <ul class="contact-socials">
+        {#each profile.links as l}
+          <li><a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a></li>
+        {/each}
+      </ul>
       <p class="loc">{t(profile.location)}</p>
-      <a class="cv" href={profile.cv} download>{t(ui.downloadCv)} ↓</a>
     </section>
 
     <footer>
@@ -242,6 +290,10 @@
     inset: 0;
     pointer-events: none;
     z-index: 0;
+  }
+
+  .mobile-bar {
+    display: none;
   }
 
   .layout {
@@ -273,7 +325,8 @@
     border-radius: 50%;
     object-fit: cover;
     object-position: 50% 32%;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(167, 139, 250, 0.38);
+    box-shadow: 0 0 0 5px rgba(167, 139, 250, 0.07), 0 16px 38px rgba(0, 0, 0, 0.24);
     margin-bottom: 1.5rem;
   }
 
@@ -300,11 +353,38 @@
     font-size: 0.95rem;
   }
 
-  nav {
+  .availability,
+  .contact-status {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .availability span,
+  .contact-status span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #5bdb85;
+    box-shadow: 0 0 0 4px rgba(91, 219, 133, 0.1);
+  }
+
+  .side-cv {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--accent);
+  }
+
+  .side nav {
     margin-top: clamp(1.5rem, 4vh, 3rem);
   }
 
-  nav a {
+  .side nav a {
     display: flex;
     align-items: center;
     gap: 0.9rem;
@@ -325,12 +405,12 @@
     transition: width 0.3s ease, background 0.3s;
   }
 
-  nav a:hover,
-  nav a.active {
+  .side nav a:hover,
+  .side nav a.active {
     color: var(--ink);
   }
 
-  nav a.active .bar {
+  .side nav a.active .bar {
     width: 3.5rem;
     background: var(--accent);
   }
@@ -344,21 +424,22 @@
 
   .socials {
     display: flex;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
     font-family: var(--font-mono);
     font-size: 0.78rem;
   }
 
   .socials a,
   .plinks a,
-  .cv {
+  .contact-socials a {
     color: var(--muted);
     border-bottom: 1px solid transparent;
     transition: color 0.2s, border-color 0.2s;
   }
   .socials a:hover,
   .plinks a:hover,
-  .cv:hover {
+  .contact-socials a:hover {
     color: var(--accent);
     border-color: currentColor;
   }
@@ -402,7 +483,7 @@
     font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--accent-bright);
     margin-bottom: 2.25rem;
     display: flex;
     align-items: center;
@@ -413,6 +494,30 @@
     flex: 1;
     height: 1px;
     background: var(--line);
+  }
+
+  .section-eyebrow,
+  .section-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .hero {
+    max-width: 42rem;
+    margin: 0.85rem 0 2rem;
+    font-size: clamp(2.15rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .prose {
+    padding-left: clamp(0rem, 5vw, 3rem);
+    border-left: 1px solid var(--line);
   }
 
   .prose p {
@@ -475,8 +580,8 @@
     border-radius: 6px;
     transition: background 0.25s;
   }
-  .rows .row:hover {
-    background: var(--surface);
+  .row:hover {
+    background: linear-gradient(90deg, rgba(167, 139, 250, 0.075), rgba(167, 139, 250, 0.018));
   }
   .rows .row:last-child,
   .skills .row:last-child {
@@ -544,49 +649,106 @@
   }
 
   /* projects */
-  .projects {
+  .featured-projects {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem 1.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    margin-top: 1.25rem;
   }
+
+  .project.first {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
   .shot {
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: 6px;
-    background: var(--surface);
+    border-radius: 8px;
+    background: linear-gradient(145deg, rgba(23, 22, 37, 0.96), rgba(14, 14, 24, 0.96));
     border: 1px solid var(--line);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
     margin-bottom: 1rem;
+  }
+  .project.first .shot {
+    margin-bottom: 0;
   }
   .shot img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top;
-    transition: transform 0.5s ease;
+    filter: saturate(0.78) contrast(1.03);
+    transition: transform 0.5s ease, filter 0.5s ease;
   }
   .project:hover .shot img {
-    transform: scale(1.04);
+    transform: scale(1.035);
+    filter: saturate(1) contrast(1);
   }
   .project h3 {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
   }
   .meta {
     margin-top: 0.15rem;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
-  .stack {
-    margin-top: 0.4rem;
+  .project-summary {
+    margin-top: 0.85rem;
+    color: var(--ink);
+    font-size: 0.96rem;
+  }
+  .stack,
+  .archive-stack {
+    margin-top: 0.65rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
+    line-height: 1.6;
     color: var(--accent);
   }
   .plinks {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
-    margin-top: 0.7rem;
+    margin-top: 0.8rem;
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+  }
+
+  .archive-title {
+    margin-top: 4.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .project-archive {
+    border-top: 1px solid var(--line);
+  }
+  .project-archive > li {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.7fr) minmax(200px, 1.3fr) auto;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.25s, color 0.25s;
+  }
+  .project-archive > li:hover {
+    padding-left: 0.6rem;
+  }
+  .project-archive h3 {
+    font-size: 1rem;
+  }
+  .project-archive li > div > p {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .project-archive .archive-stack {
+    margin: 0;
+    color: var(--muted);
   }
 
   /* skills */
@@ -605,35 +767,65 @@
   }
 
   /* contact */
+  .contact-status {
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+  }
   .contact-lead {
-    font-size: 1.1rem;
-    color: var(--muted);
-    max-width: 30rem;
-  }
-  .big {
-    display: inline-block;
-    margin-top: 1rem;
+    max-width: 38rem;
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 4vw, 2.9rem);
-    letter-spacing: -0.01em;
-    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 1px no-repeat;
-    padding-bottom: 0.15rem;
-    transition: color 0.2s;
+    font-size: clamp(1.75rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-wrap: balance;
   }
-  .big:hover {
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .primary-action,
+  .secondary-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .primary-action {
+    background: linear-gradient(135deg, var(--accent), #7c5ce1);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(124, 92, 225, 0.18);
+  }
+  .primary-action:hover {
+    background: linear-gradient(135deg, var(--accent-bright), #9275ed);
+  }
+  .secondary-action {
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .secondary-action:hover {
+    border-color: var(--accent);
     color: var(--accent);
   }
-  .loc {
-    margin-top: 1.25rem;
+  .contact-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 2rem;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--muted);
+    font-size: 0.76rem;
   }
-  .cv {
-    display: inline-block;
-    margin-top: 1.5rem;
+  .loc {
+    margin-top: 1rem;
     font-family: var(--font-mono);
-    font-size: 0.82rem;
+    font-size: 0.76rem;
+    color: var(--muted);
   }
 
   footer {
@@ -646,6 +838,57 @@
 
   /* ---------- responsive ---------- */
   @media (max-width: 900px) {
+    .mobile-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      min-height: 3.5rem;
+      padding: 0 1.25rem;
+      background: rgba(9, 9, 15, 0.86);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .mobile-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+    .mobile-name span {
+      color: var(--accent);
+    }
+    .mobile-bar nav {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mobile-bar nav::-webkit-scrollbar {
+      display: none;
+    }
+    .mobile-bar nav a {
+      flex: 0 0 auto;
+      padding: 1rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid transparent;
+    }
+    .mobile-bar nav a.active {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+    .mobile-lang {
+      flex: 0 0 auto;
+    }
+    .mobile-lang button {
+      padding: 0.15rem 0.45rem;
+    }
     .layout {
       grid-template-columns: 1fr;
       gap: 0;
@@ -653,23 +896,41 @@
     .side {
       position: static;
       height: auto;
-      padding: 3rem 0 0;
+      padding: 2.75rem 0 0;
       gap: 1.5rem;
     }
-    nav {
+    .side nav,
+    .side .lang {
       display: none;
     }
     .side-bottom {
-      margin-top: 1.5rem;
+      margin-top: 1rem;
     }
     main {
-      padding-top: 3rem;
+      padding-top: 4rem;
+    }
+    section {
+      scroll-margin-top: 4.5rem;
     }
   }
 
-  @media (max-width: 640px) {
-    .projects {
+  @media (max-width: 700px) {
+    .featured-projects {
       grid-template-columns: 1fr;
+    }
+    .project.first {
+      grid-column: auto;
+      display: block;
+    }
+    .project.first .shot {
+      margin-bottom: 1rem;
+    }
+    .project-archive > li {
+      grid-template-columns: 1fr auto;
+    }
+    .project-archive .archive-stack {
+      grid-column: 1 / -1;
+      grid-row: 2;
     }
     .stats {
       grid-template-columns: 1fr;
@@ -678,12 +939,19 @@
   }
 
   @media (max-width: 560px) {
+    .mobile-bar {
+      gap: 0.6rem;
+      padding-inline: 0.85rem;
+    }
     .row {
       grid-template-columns: 1fr;
       gap: 0.35rem;
     }
     .period {
       padding-top: 0;
+    }
+    .hero {
+      font-size: 2.25rem;
     }
   }
 </style>

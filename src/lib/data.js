@@ -3,37 +3,42 @@
 
 export const profile = {
   name: { en: 'Suphachet Kanthanee', th: 'ศุภเชษฐ์ กันทะณีย์' },
-  role: { en: 'Front-End Developer', th: 'Front-End Developer' },
+  role: { en: 'Senior Front-End Developer', th: 'Senior Front-End Developer' },
   tagline: {
-    en: 'React developer and freelance web developer based in Chiang Mai.',
-    th: 'React Developer และ Freelance Web Developer อยู่เชียงใหม่'
+    en: 'I build maintainable interfaces for the web and mobile.',
+    th: 'สร้าง Interface สำหรับเว็บและมือถือที่ใช้งานดีและดูแลต่อได้'
   },
   location: { en: 'Chiang Mai, Thailand', th: 'เชียงใหม่ ประเทศไทย' },
+  availability: { en: 'Available for freelance', th: 'พร้อมรับงาน Freelance' },
   photo: '/user-photo.jpg',
   cv: '/Resume-EN.pdf',
   phone: { display: '063 313 0426', href: 'tel:0633130426' },
   links: [
-    { label: 'LinkedIn', href: 'https://shorturl.at/maAJ7' },
-    { label: 'Instagram', href: 'https://www.instagram.com/kn_suphachet/' }
+    { label: 'GitHub', href: 'https://github.com/qwertynaruk' },
+    { label: 'LinkedIn', href: 'https://shorturl.at/maAJ7' }
   ]
 };
 
-// เว็บเก่าเว้นช่องนี้ไว้เป็น "..." จึงเขียนสรุปจากข้อมูลในเว็บเก่า แก้ได้ตามต้องการ
 export const about = {
+  eyebrow: { en: 'Frontend engineering · Web & Mobile', th: 'Frontend Engineering · Web & Mobile' },
+  headline: {
+    en: 'I turn product ideas into clear, responsive interfaces.',
+    th: 'เปลี่ยนไอเดียของผลิตภัณฑ์ให้เป็น Interface ที่ชัดเจนและตอบสนองทุกหน้าจอ'
+  },
   en: [
-    'Front-end developer in Chiang Mai with more than four years of experience building websites and mobile apps. I started on the back end with PHP and MySQL, then moved to React, Next.js and React Native.',
-    'Most recently I led front-end work on web and mobile products, and I am now available for freelance projects.'
+    'Senior front-end developer in Chiang Mai with documented experience across React, React Native and full-stack web delivery. My background spans customer requirements, database design, responsive implementation and leading front-end work.',
+    'I care about interfaces that remain understandable after launch: sensible component boundaries, predictable behavior across devices and code that the next developer can continue with confidence.'
   ],
   th: [
-    'Front-End Developer อยู่เชียงใหม่ ประสบการณ์มากกว่า 4 ปีในการพัฒนาเว็บไซต์และแอปพลิเคชันมือถือ เริ่มจากงานหลังบ้านด้วย PHP และ MySQL ก่อนย้ายมาทำ React, Next.js และ React Native',
-    'งานล่าสุดดูแลทีม Front-End ของผลิตภัณฑ์ทั้งเว็บและมือถือ ตอนนี้รับงาน Freelance'
+    'Senior Front-End Developer อยู่เชียงใหม่ มีประสบการณ์พัฒนาผลิตภัณฑ์ด้วย React, React Native และงานเว็บแบบ Full Stack ตั้งแต่เก็บ Requirement ออกแบบฐานข้อมูล ทำ Responsive ไปจนถึงดูแลทีม Front-End',
+    'ให้ความสำคัญกับ Interface ที่ดูแลต่อได้หลังเปิดใช้งานจริง ทั้งโครงสร้าง Component พฤติกรรมที่สม่ำเสมอในทุกอุปกรณ์ และโค้ดที่นักพัฒนาคนถัดไปทำงานต่อได้อย่างมั่นใจ'
   ]
 };
 
 export const stats = [
-  { value: { en: '4+ years', th: 'มากกว่า 4 ปี' }, label: { en: 'Experience', th: 'ประสบการณ์' } },
-  { value: { en: '10+ projects', th: 'มากกว่า 10 เว็บไซต์' }, label: { en: 'Completed', th: 'ผลงาน' } },
-  { value: { en: 'Freelance', th: 'Freelance' }, label: { en: 'Available', th: 'พร้อมรับงาน' } }
+  { value: { en: '5 years', th: '5 ปี' }, label: { en: 'Documented experience', th: 'ประสบการณ์ที่บันทึกไว้' } },
+  { value: { en: '12 products', th: '12 ผลงาน' }, label: { en: 'Selected work', th: 'ผลงานที่คัดเลือก' } },
+  { value: { en: 'Web + Mobile', th: 'Web + Mobile' }, label: { en: 'Delivery', th: 'รูปแบบผลิตภัณฑ์' } }
 ];
 
 export const interests = [
@@ -119,14 +124,24 @@ const thumb = (f) => `/portfolio/${f}`;
 export const projects = [
   {
     name: 'Omplatform Explorer',
-    type: { en: 'Web application', th: 'Web Application' },
+    featured: true,
+    type: { en: 'Blockchain explorer · Web application', th: 'Blockchain Explorer · Web Application' },
+    summary: {
+      en: 'A React interface for exploring activity on the Stellar network.',
+      th: 'Web Interface สำหรับค้นหาและตรวจสอบข้อมูลบนเครือข่าย Stellar'
+    },
     stack: 'React, SCSS, Stellar API',
     thumb: thumb('explorer.png'),
     links: [{ label: 'Visit', href: 'https://explorer.omplatform.com/' }]
   },
   {
     name: 'Payap Wallet',
-    type: { en: 'Mobile application', th: 'Mobile Application' },
+    featured: true,
+    type: { en: 'Digital wallet · Mobile application', th: 'Digital Wallet · Mobile Application' },
+    summary: {
+      en: 'A cross-platform digital wallet delivered for both iOS and Android.',
+      th: 'Digital Wallet แบบ Cross-platform สำหรับทั้ง iOS และ Android'
+    },
     stack: 'React Native',
     thumb: thumb('payap.png'),
     links: [
@@ -136,7 +151,12 @@ export const projects = [
   },
   {
     name: 'We Love CNX',
-    type: { en: 'Mobile application', th: 'Mobile Application' },
+    featured: true,
+    type: { en: 'City privilege · Mobile application', th: 'City Privilege · Mobile Application' },
+    summary: {
+      en: 'A Chiang Mai privilege application delivered across iOS and Android.',
+      th: 'แอปพลิเคชันสิทธิประโยชน์สำหรับเชียงใหม่บน iOS และ Android'
+    },
     stack: 'React Native',
     thumb: thumb('welovecnx.png'),
     links: [
@@ -146,7 +166,12 @@ export const projects = [
   },
   {
     name: 'Ocare',
-    type: { en: 'Online shop', th: 'Shopping Website' },
+    featured: true,
+    type: { en: 'Health commerce · Web platform', th: 'Health Commerce · Web Platform' },
+    summary: {
+      en: 'An online health storefront with payments and operational data visualization.',
+      th: 'ระบบร้านค้าออนไลน์ด้านสุขภาพ พร้อมระบบชำระเงินและการแสดงผลข้อมูล'
+    },
     stack: 'CodeIgniter, jQuery, MySQL, Omise, Highcharts',
     thumb: thumb('ocare-min.png'),
     links: [{ label: 'Visit', href: 'https://www.ocare.co.th/' }]
@@ -248,22 +273,9 @@ export const education = [
   }
 ];
 
-// เว็บเก่าไม่มีข้อมูลใบรับรอง สองรายการนี้เป็นตัวอย่าง ให้แก้เป็นของจริงหรือลบทิ้ง
-// url ไม่ใส่ก็ได้ (ถ้าใส่ จะกดไปดูใบรับรองได้)
-export const certificates = [
-  {
-    year: '20XX',
-    title: { en: 'Certificate name (edit in data.js)', th: 'ชื่อใบรับรอง (แก้ที่ data.js)' },
-    issuer: 'Issuer',
-    url: ''
-  },
-  {
-    year: '20XX',
-    title: { en: 'Another certificate (edit in data.js)', th: 'ใบรับรองอื่น (แก้ที่ data.js)' },
-    issuer: 'Issuer',
-    url: ''
-  }
-];
+// เพิ่มข้อมูลจริงแล้ว section Certificates จะปรากฏในเมนูและหน้าเว็บอัตโนมัติ
+// รูปแบบ: { year: '2025', title: { en: '...', th: '...' }, issuer: '...', url: 'https://...' }
+export const certificates = [];
 
 export const ui = {
   skip: { en: 'Skip to content', th: 'ข้ามไปเนื้อหา' },
@@ -276,12 +288,15 @@ export const ui = {
     certificates: { en: 'Certificates', th: 'ใบรับรอง' },
     contact: { en: 'Contact', th: 'ติดต่อ' }
   },
-  interests: { en: 'Interests', th: 'งานอดิเรก' },
+  interests: { en: 'Beyond code', th: 'นอกเวลางาน' },
+  featured: { en: 'Featured work', th: 'ผลงานเด่น' },
+  archive: { en: 'More selected work', th: 'ผลงานอื่นที่คัดเลือก' },
+  projectRole: { en: 'Contribution', th: 'สิ่งที่ทำ' },
   contactLead: {
-    en: 'Available for freelance projects. Call or message me.',
-    th: 'รับงาน Freelance โทรหรือส่งข้อความมาได้เลย'
+    en: 'Have a product problem worth solving? Let’s talk about the interface, the system behind it and the people who will maintain it.',
+    th: 'มีโจทย์ผลิตภัณฑ์ที่อยากแก้ มาคุยกันได้ทั้งเรื่อง Interface ระบบเบื้องหลัง และทีมที่จะดูแลมันต่อ'
   },
-  downloadCv: { en: 'Download CV', th: 'ดาวน์โหลด CV' },
-  noCerts: { en: 'No certificates yet.', th: 'ยังไม่มีใบรับรอง' },
-  view: { en: 'View', th: 'ดู' }
+  call: { en: 'Call', th: 'โทร' },
+  downloadCv: { en: 'Download résumé', th: 'ดาวน์โหลด Resume' },
+  view: { en: 'Open project', th: 'เปิดดูผลงาน' }
 };
