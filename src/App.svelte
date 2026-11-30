@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { reveal } from './lib/reveal.js';
+  import { initAnalytics, trackEvent } from './lib/analytics.js';
   import { lang, setLang, t } from './lib/lang.svelte.js';
   import {
     profile,
@@ -36,6 +37,7 @@
   }
 
   onMount(() => {
+    initAnalytics();
     document.documentElement.lang = lang.current;
     const io = new IntersectionObserver(
       (entries) => {
@@ -79,7 +81,7 @@
       <p class="role">{t(profile.role)}</p>
       <p class="tagline">{t(profile.tagline)}</p>
       <p class="availability"><span></span>{t(profile.availability)}</p>
-      <a class="side-cv" href={profile.cv} download>{t(ui.downloadCv)} ↓</a>
+      <a class="side-cv" href={profile.cv} download onclick={() => trackEvent('resume_download', { location: 'sidebar' })}>{t(ui.downloadCv)} ↓</a>
 
       <nav aria-label="Main">
         <ul>
@@ -97,7 +99,7 @@
     <div class="side-bottom">
       <ul class="socials">
         {#each profile.links as l}
-          <li><a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a></li>
+          <li><a href={l.href} target="_blank" rel="noreferrer" onclick={() => trackEvent('outbound_click', { destination: l.label })}>{l.label} ↗</a></li>
         {/each}
       </ul>
       <div class="lang" role="group" aria-label="Language">
@@ -173,7 +175,7 @@
               <p class="stack">{p.stack}</p>
               <p class="plinks">
                 {#each p.links as l}
-                  <a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
+                  <a href={l.href} target="_blank" rel="noreferrer" onclick={() => trackEvent('project_open', { project: p.name, destination: l.label })}>{l.label} ↗</a>
                 {/each}
               </p>
             </div>
@@ -192,7 +194,7 @@
             <p class="archive-stack">{p.stack}</p>
             <p class="plinks">
               {#each p.links as l}
-                <a href={l.href} target="_blank" rel="noreferrer" aria-label="{p.name} — {l.label}">{l.label} ↗</a>
+                <a href={l.href} target="_blank" rel="noreferrer" aria-label="{p.name} — {l.label}" onclick={() => trackEvent('project_open', { project: p.name, destination: l.label })}>{l.label} ↗</a>
               {/each}
             </p>
           </li>
@@ -254,12 +256,12 @@
       <p class="contact-status"><span></span>{t(profile.availability)}</p>
       <p class="contact-lead" use:reveal>{t(ui.contactLead)}</p>
       <div class="contact-actions" use:reveal={80}>
-        <a class="primary-action" href={profile.phone.href}>{t(ui.call)} · {profile.phone.display}</a>
-        <a class="secondary-action" href={profile.cv} download>{t(ui.downloadCv)} ↓</a>
+        <a class="primary-action" href={profile.phone.href} onclick={() => trackEvent('contact_click', { method: 'phone' })}>{t(ui.call)} · {profile.phone.display}</a>
+        <a class="secondary-action" href={profile.cv} download onclick={() => trackEvent('resume_download', { location: 'contact' })}>{t(ui.downloadCv)} ↓</a>
       </div>
       <ul class="contact-socials">
         {#each profile.links as l}
-          <li><a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a></li>
+          <li><a href={l.href} target="_blank" rel="noreferrer" onclick={() => trackEvent('outbound_click', { destination: l.label })}>{l.label} ↗</a></li>
         {/each}
       </ul>
       <p class="loc">{t(profile.location)}</p>

@@ -30,3 +30,15 @@ Edit `src/lib/data.js` to update profile details, experience, projects, skills, 
 The Certificates section is included but remains hidden while `certificates` is empty. Add verified certificate records to make it appear automatically.
 
 Static profile, portfolio and résumé assets live in `public/`.
+
+## Google Analytics
+
+Copy `.env.example` to `.env.local` and replace the placeholder with the GA4 Measurement ID:
+
+```bash
+VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+```
+
+For production, configure the same environment variable in the hosting provider and rebuild the site. Analytics is not loaded when the variable is missing.
+
+Tracked custom events: `resume_download`, `contact_click`, `project_open` and `outbound_click`.
